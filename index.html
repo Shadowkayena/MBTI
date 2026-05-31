@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title >Lili's MBTI App</title>
+  
+  <style>
+    h1{
+
+        text-align: center;
+        padding-top: 40px;
+        color: rgb(231, 82, 142);
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        font-size: 50px;
+    }
+    body { 
+    background-image:url(animated.png);
+    background-size:cover;
+    font-family: Arial, sans-serif; 
+    margin: 20px; }
+    #quiz { margin-top: 20px; }
+    .question { 
+      font-size: 18px;
+      text-align: center;
+      color: rgb(119, 14, 102);
+      margin: 10px;
+      }
+      .options{
+        text-align: center;
+      }
+    .options button {
+      margin: 5px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border:none;
+      color:rgb(119, 14, 102);
+      background-color:lightpink;
+    }
+    #result {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 22px;
+      font-weight: bold;
+      font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+      color: rgb(139, 0, 60);
+    }
+    
+    .nothing{
+      display: block;
+      margin: 0 auto;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border:none;
+      color:rgb(119, 14, 102);
+      background-color:lightpink;
+    }
+    #types-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 30px auto;
+    max-width: 800px;
+  }
+  .type-box {
+    background-color: lightpink;
+    color: rgb(119, 14, 102);
+    font-weight: bold;
+    text-align: center;
+    padding: 15px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+  }
+  .type-box:hover {
+    background-color: rgb(231, 82, 142);
+    color: white;
+  }
+  </style>
+</head>
+<body>
+  <h1><b>Welcome to Lili's MBTI</b></h1>
+  <button class="nothing" onclick="startTest()"><h3>Take the MBTI Test</h3></button>
+<div id="types-container">
+  <!-- Boxes will be generated dynamically -->
+</div>
+<script>
+  const typeDescriptions = {
+    "INFJ": "The Advocate: Creative, insightful, principled, and altruistic.",
+    "INFP": "The Mediator: Idealistic, empathetic, and guided by values.",
+    "ENFP": "The Campaigner: Enthusiastic, imaginative, and sociable.",
+    "ENFJ": "The Protagonist: Charismatic, inspiring, and natural leaders.",
+    "INTJ": "The Mastermind: Strategic, independent, and analytical.",
+    "INTP": "The Thinker: Curious, inventive, and logical.",
+    "ENTP": "The Debater: Energetic, bold, and love challenges.",
+    "ENTJ": "The Commander: Efficient, confident, and strong-willed.",
+    "ISFJ": "The Nurturer: Loyal, caring, and detail-oriented.",
+    "ISFP": "The Artist: Gentle, spontaneous, and creative.",
+    "ESFP": "The Performer: Fun-loving, energetic, and social.",
+    "ESFJ": "The Caregiver: Warm, organized, and supportive.",
+    "ISTJ": "The Inspector: Responsible, practical, and dependable.",
+    "ISTP": "The Virtuoso: Hands-on, adaptable, and adventurous.",
+    "ESTP": "The Dynamo: Bold, direct, and action-oriented.",
+    "ESTJ": "The Executive: Organized, assertive, and reliable."
+  };
+function renderTypeBoxes() {
+    const container = document.getElementById("types-container");
+    Object.keys(typeDescriptions).forEach(type => {
+      const box = document.createElement("button");
+      box.className = "type-box";
+      box.textContent = type;
+      box.onclick = () => {
+        document.getElementById("type-description").textContent =
+          type + ": " + typeDescriptions[type];
+      };
+      container.appendChild(box);
+    });
+  }
+
+  // Call this when page loads
+  window.onload = renderTypeBoxes;
+</script>
+
+<div id="type-description" class="question"></div>
+
+
+  <div id="quiz" style="display:none;">
+    <div id="question" class="question"></div>
+    <div class="options">
+      <button id="optionA">Option A</button>
+      <button id="optionB">Option B</button>
+    </div>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    const questions = [
+      ["Do you prefer", "going out with friends", "staying home with a book", "E", "I"],
+      ["Do you feel energized by", "being around people", "spending time alone", "E", "I"],
+      ["Do you prefer", "talking through problems", "reflecting quietly first", "E", "I"],
+      ["Do you enjoy", "meeting new people often", "sticking with close friends", "E", "I"],
+      ["Do you focus more on", "facts/details", "ideas/possibilities", "S", "N"],
+      ["Do you trust more", "concrete facts", "abstract ideas", "S", "N"],
+      ["Do you focus on", "what is happening now", "what could happen in the future", "S", "N"],
+      ["Do you prefer", "step-by-step instructions", "figuring things out creatively", "S", "N"],
+      ["Do you make decisions based on", "logic", "feelings", "T", "F"],
+      ["Do you decide based on", "logical analysis", "personal values", "T", "F"],
+      ["Do you value", "fairness and rules", "harmony and relationships", "T", "F"],
+      ["Do you find it easier to", "critique ideas", "encourage people", "T", "F"],
+      ["Do you prefer", "planning ahead", "being spontaneous", "J", "P"],
+      ["Do you prefer", "having a clear plan", "keeping options open", "J", "P"],
+      ["Do you like", "finishing tasks early", "working closer to deadlines", "J", "P"],
+      ["Do you feel more comfortable with", "structure", "flexibility", "J", "P"]
+    ];
+    function startTest() {
+  document.getElementById("quiz").style.display = "block";
+  showQuestion();
+    document.querySelector(".nothing").style.display = "none";
+    document.getElementById("types-container").style.display = "none";
+  document.getElementById("type-description").style.display = "none";
+}
+
+
+
+
+    let scores = {E:0, I:0, S:0, N:0, T:0, F:0, J:0, P:0};
+    let currentQuestion = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionA = document.getElementById("optionA");
+    const optionB = document.getElementById("optionB");
+    const resultEl = document.getElementById("result");
+
+    function showQuestion() {
+      if (currentQuestion < questions.length) {
+        const q = questions[currentQuestion];
+        questionEl.textContent = `Question ${currentQuestion+1}: ${q[0]}`;
+        optionA.textContent = "(a) " + q[1];
+        optionB.textContent = "(b) " + q[2];
+      } else {
+        showResult();
+      }
+    }
+
+    function answer(choice) {
+      const q = questions[currentQuestion];
+      if (choice === "a") {
+        scores[q[3]]++;
+      } else {
+        scores[q[4]]++;
+      }
+      currentQuestion++;
+      showQuestion();
+    }
+
+    function showResult() {
+  let mbti = "";
+  mbti += (scores.E > scores.I ? "E" : "I");
+  mbti += (scores.S > scores.N ? "S" : "N");
+  mbti += (scores.T > scores.F ? "T" : "F");
+  mbti += (scores.J > scores.P ? "J" : "P");
+
+  // Show the result text
+  resultEl.textContent = "Your MBTI is......... " + mbti;
+  document.getElementById("quiz").style.display = "none";
+
+  // 👇 Show type boxes and description below the result
+  document.getElementById("types-container").style.display = "grid";
+  document.getElementById("type-description").style.display = "block";
+
+  // 👇 Automatically show description for the result type
+  document.getElementById("type-description").textContent =
+    mbti + ": " + typeDescriptions[mbti];
+}
+
+
+    optionA.addEventListener("click", () => answer("a"));
+    optionB.addEventListener("click", () => answer("b"));
+  </script>
+</body>
+</html>
